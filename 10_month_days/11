@@ -1,0 +1,24 @@
+#include <stdio.h>
+
+int main(void)
+{
+    int grade;
+
+    printf("학년을 입력하세요 (1~4): ");
+    if (scanf("%d", &grade) != 1) {
+        puts("정수를 입력하세요.");
+        return 1;
+    }
+
+    switch (grade) {
+        case 1: puts("1학년입니다."); break;
+        case 2: puts("2학년입니다."); break;
+        case 3: puts("3학년입니다."); break;
+        case 4: puts("4학년입니다."); break;
+        default:
+            puts("1~4 사이의 학년을 입력하세요.");
+            return 1;
+    }
+
+    return 0;
+}
