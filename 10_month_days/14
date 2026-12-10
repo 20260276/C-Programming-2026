@@ -1,0 +1,51 @@
+#include <stdio.h>
+
+#define MAX_STUDENTS 100
+
+typedef struct {
+    int number;
+    int score;
+} Student;
+
+int main(void)
+{
+    Student students[MAX_STUDENTS];
+    int n;
+
+    printf("학생 수 (1~100): ");
+    if (scanf("%d", &n) != 1 || n < 1 || n > MAX_STUDENTS)
+        return 1;
+
+    for (int i = 0; i < n; i++) {
+        students[i].number = i + 1;
+        printf("%d번 학생 점수 (0~100): ", i + 1);
+
+        if (scanf("%d", &students[i].score) != 1 ||
+            students[i].score < 0 || students[i].score > 100) {
+            puts("0~100 사이의 정수를 입력하세요.");
+            return 1;
+        }
+    }
+
+    for (int end = n - 1; end > 0; end--) {
+        int swapped = 0;
+
+        for (int j = 0; j < end; j++) {
+            if (students[j].score < students[j + 1].score) {
+                Student temp = students[j];
+                students[j] = students[j + 1];
+                students[j + 1] = temp;
+                swapped = 1;
+            }
+        }
+
+        if (!swapped)
+            break;
+    }
+
+    puts("\n점수가 높은 순서:");
+    for (int i = 0; i < n; i++)
+        printf("%d번 학생: %d점\n", students[i].number, students[i].score);
+
+    return 0;
+}
