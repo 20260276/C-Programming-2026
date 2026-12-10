@@ -1,0 +1,30 @@
+#include <stdio.h>
+
+int main(void)
+{
+    int year, month, days;
+
+    printf("연도와 월을 입력하세요 (예: 2024 2): ");
+    if (scanf("%d %d", &year, &month) != 2 ||
+        year < 1 || month < 1 || month > 12) {
+        puts("양의 연도와 1~12 사이의 월을 입력하세요.");
+        return 1;
+    }
+
+    int leap = (year % 400 == 0) ||
+               (year % 4 == 0 && year % 100 != 0);
+
+    switch (month) {
+        case 2:
+            days = leap ? 29 : 28;
+            break;
+        case 4: case 6: case 9: case 11:
+            days = 30;
+            break;
+        default:
+            days = 31;
+    }
+
+    printf("%d년 %d월은 %d일입니다.\n", year, month, days);
+    return 0;
+}
